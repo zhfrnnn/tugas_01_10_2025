@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Menggambar Layang-Layang</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 30px;
+    }
+
+    .container {
+      position: relative;
+      display: inline-block;
+      margin: 30px auto;
+    }
+
+    canvas {
+      border: 2px solid #333;
+      background-color: #f9f9f9;
+    }
+
+    /* Input di sisi bawah & samping */
+    .input-d1 {
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .input-d2 {
+      position: absolute;
+      top: 50%;
+      left: -160px;
+      transform: translateY(-50%);
+    }
+
+    .hasil {
+      margin-top: 20px;
+    }
+
+    input[type="text"] {
+      padding: 5px;
+      width: 100px;
+      text-align: center;
+    }
+
+    input[type="button"] {
+      margin-top: 20px;
+      padding: 6px 12px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    input[type="button"]:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <h2>Menghitung Luas & Keliling Layang-Layang</h2>
+
+  <div class="container">
+    <canvas id="myCanvas" width="400" height="300"></canvas>
+
+    <!-- Input d1 (horizontal) dan d2 (vertikal) -->
+    <input type="text" id="d1" class="input-d1" placeholder="Diagonal 1">
+    <input type="text" id="d2" class="input-d2" placeholder="Diagonal 2">
+  </div>
+
+  <br>
+  <input type="button" value="Hitung & Gambar" onclick="hitungDanGambar()">
+  <input type="button" value="Reset" onclick="resetCanvas()">
+
+  <div class="hasil">
+    <p>
+      Luas: <input type="text" id="luas" disabled>
+      Keliling: <input type="text" id="keliling" disabled>
+    </p>
+  </div>
+
+  <script>
+    function hitungDanGambar() {
+      var d1 = parseFloat(document.getElementById("d1").value);
+      var d2 = parseFloat(document.getElementById("d2").value);
+
+      if (isNaN(d1) || isNaN(d2)) {
+        alert("Isi diagonal 1 dan diagonal 2 dengan angka!");
+        return;
+      }
+
+      // Hitung luas
+      var luas = 0.5 * d1 * d2;
+
+      // Hitung sisi menggunakan teorema Pythagoras
+      var setengahD1 = d1 / 2;
+      var setengahD2 = d2 / 2;
+
+      // sisi atas/bawah
+      var sisi1 = Math.sqrt(setengahD1 * setengahD1 + setengahD2 * setengahD2);
+      var sisi2 = sisi1; // karena simetris
+
+      var keliling = 2 * (sisi1 + sisi2);
+
+      document.getElementById("luas").value = luas.toFixed(2);
+      document.getElementById("keliling").value = keliling.toFixed(2);
+
+      // Gambar di canvas
+      var canvas = document.getElementById("myCanvas");
+      var ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Skala agar muat di canvas
+      var scale = Math.min((canvas.width - 60) / d1, (canvas.height - 60) / d2);
+      var scaledD1 = d1 * scale;
+      var scaledD2 = d2 * scale;
+
+      var centerX = canvas.width / 2;
+      var centerY = canvas.height / 2;
+
+      // Titik-titik layang-layang
+      var kiri = [centerX - scaledD1 / 2, centerY];
+      var kanan = [centerX + scaledD1 / 2, centerY];
+      var atas = [centerX, centerY - scaledD2 / 2];
+      var bawah = [centerX, centerY + scaledD2 / 2];
+
+      // Gambar layang-layang
+      ctx.beginPath();
+      ctx.moveTo(atas[0], atas[1]);
+      ctx.lineTo(kanan[0], kanan[1]);
+      ctx.lineTo(bawah[0], bawah[1]);
+      ctx.lineTo(kiri[0], kiri[1]);
+      ctx.closePath();
+
+      ctx.fillStyle = "rgba(76,175,80,0.5)";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#000";
+      ctx.stroke();
+    }
+
+    function resetCanvas() {
+      var canvas = document.getElementById("myCanvas");
+      var ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      document.getElementById("d1").value = "";
+      document.getElementById("d2").value = "";
+      document.getElementById("luas").value = "";
+      document.getElementById("keliling").value = "";
+    }
+  </script>
+</body>
+</html>

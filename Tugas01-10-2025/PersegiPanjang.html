@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Menggambar Persegi Panjang</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 30px;
+    }
+
+    .container {
+      position: relative;
+      display: inline-block;
+      margin: 30px auto;
+    }
+
+    canvas {
+      border: 2px solid #333;
+      background-color: #f9f9f9;
+    }
+
+    /* Input diletakkan sesuai sisi gambar */
+    .input-panjang {
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .input-lebar {
+      position: absolute;
+      top: 50%;
+      left: -150px;
+      transform: translateY(-50%);
+    }
+
+    .hasil {
+      margin-top: 20px;
+    }
+
+    input[type="text"] {
+      padding: 5px;
+      width: 100px;
+      text-align: center;
+    }
+
+    input[type="button"] {
+      margin-top: 20px;
+      padding: 6px 12px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    input[type="button"]:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <h2>Menghitung Luas & Keliling Persegi Panjang</h2>
+
+  <div class="container">
+    <canvas id="myCanvas" width="400" height="300"></canvas>
+
+    <!-- Input di sisi gambar -->
+    <input type="text" id="panjang" class="input-panjang" placeholder="Panjang">
+    <input type="text" id="lebar" class="input-lebar" placeholder="Lebar">
+  </div>
+
+  <br>
+  <input type="button" value="Hitung & Gambar" onclick="hitungDanGambar()">
+  <input type="button" value="Reset" onclick="resetCanvas()">
+
+  <div class="hasil">
+    <p>
+      Luas: <input type="text" id="luas" disabled>
+      Keliling: <input type="text" id="keliling" disabled>
+    </p>
+  </div>
+
+  <script>
+    function hitungDanGambar() {
+      var panjang = parseFloat(document.getElementById("panjang").value);
+      var lebar = parseFloat(document.getElementById("lebar").value);
+
+      if (isNaN(panjang) || isNaN(lebar)) {
+        alert("Isi panjang dan lebar dengan angka!");
+        return;
+      }
+
+      // Hitung luas & keliling
+      var luas = panjang * lebar;
+      var keliling = 2 * (panjang + lebar);
+
+      document.getElementById("luas").value = luas;
+      document.getElementById("keliling").value = keliling;
+
+      // Gambar di canvas
+      var canvas = document.getElementById("myCanvas");
+      var ctx = canvas.getContext("2d");
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      var scale = Math.min((canvas.width - 40) / panjang, (canvas.height - 40) / lebar);
+
+      var kotakWidth = panjang * scale;
+      var kotakHeight = lebar * scale;
+
+      var startX = (canvas.width - kotakWidth) / 2;
+      var startY = (canvas.height - kotakHeight) / 2;
+
+      ctx.fillStyle = "#4CAF50";
+      ctx.fillRect(startX, startY, kotakWidth, kotakHeight);
+
+      ctx.strokeStyle = "#000";
+      ctx.strokeRect(startX, startY, kotakWidth, kotakHeight);
+    }
+
+    function resetCanvas() {
+      var canvas = document.getElementById("myCanvas");
+      var ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      document.getElementById("panjang").value = "";
+      document.getElementById("lebar").value = "";
+      document.getElementById("luas").value = "";
+      document.getElementById("keliling").value = "";
+    }
+  </script>
+</body>
+</html>

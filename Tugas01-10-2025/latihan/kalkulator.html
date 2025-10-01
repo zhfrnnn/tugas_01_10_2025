@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator Sederhana</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    #layar {
+      width: 220px;
+      height: 40px;
+      font-size: 20px;
+      text-align: right;
+      margin-bottom: 10px;
+    }
+    .tombol {
+      width: 50px;
+      height: 40px;
+      font-size: 18px;
+      margin: 3px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Kalkulator</h2>
+  <input type="text" id="layar" disabled><br>
+
+  <button class="tombol" onclick="hapus()">C</button>
+  <button class="tombol" onclick="undo()">⌫</button>
+  <button class="tombol" onclick="tekan('/')">/</button>
+  <button class="tombol" onclick="tekan('*')">*</button><br>
+
+  <button class="tombol" onclick="tekan('7')">7</button>
+  <button class="tombol" onclick="tekan('8')">8</button>
+  <button class="tombol" onclick="tekan('9')">9</button>
+  <button class="tombol" onclick="tekan('-')">-</button><br>
+
+  <button class="tombol" onclick="tekan('4')">4</button>
+  <button class="tombol" onclick="tekan('5')">5</button>
+  <button class="tombol" onclick="tekan('6')">6</button>
+  <button class="tombol" onclick="tekan('+')">+</button><br>
+
+  <button class="tombol" onclick="tekan('1')">1</button>
+  <button class="tombol" onclick="tekan('2')">2</button>
+  <button class="tombol" onclick="tekan('3')">3</button>
+  <button class="tombol" onclick="hitung()">=</button><br>
+
+  <button class="tombol" onclick="tekan('0')">0</button>
+  <button class="tombol" onclick="tekan('.')">.</button>
+  
+  <script>
+    let layar = document.getElementById("layar");
+
+    function tekan(val) {
+      layar.value += val;
+    }
+
+    function hapus() {
+      layar.value = "";
+    }
+
+    function undo() {
+      layar.value = layar.value.slice(0, -1);
+    }
+
+    function hitung() {
+      try {
+        layar.value = eval(layar.value);
+      } catch {
+        layar.value = "Error";
+      }
+    }
+  </script>
+</body>
+</html>

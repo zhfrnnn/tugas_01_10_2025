@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Menggambar Lingkaran</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 30px;
+    }
+
+    .container {
+      position: relative;
+      display: inline-block;
+      margin: 30px auto;
+    }
+
+    canvas {
+      border: 2px solid #333;
+      background-color: #f9f9f9;
+    }
+
+    /* Input jari-jari di bawah lingkaran */
+    .input-radius {
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .hasil {
+      margin-top: 20px;
+    }
+
+    input[type="text"] {
+      padding: 5px;
+      width: 100px;
+      text-align: center;
+    }
+
+    input[type="button"] {
+      margin-top: 20px;
+      padding: 6px 12px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    input[type="button"]:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <h2>Menghitung Luas & Keliling Lingkaran</h2>
+
+  <div class="container">
+    <canvas id="myCanvas" width="400" height="300"></canvas>
+
+    <!-- Input jari-jari di bawah lingkaran -->
+    <input type="text" id="radius" class="input-radius" placeholder="Jari-jari">
+  </div>
+
+  <br>
+  <input type="button" value="Hitung & Gambar" onclick="hitungDanGambar()">
+  <input type="button" value="Reset" onclick="resetCanvas()">
+
+  <div class="hasil">
+    <p>
+      Luas: <input type="text" id="luas" disabled>
+      Keliling: <input type="text" id="keliling" disabled>
+    </p>
+  </div>
+
+  <script>
+    function hitungDanGambar() {
+      var radius = parseFloat(document.getElementById("radius").value);
+
+      if (isNaN(radius)) {
+        alert("Isi jari-jari dengan angka!");
+        return;
+      }
+
+      // Hitung luas & keliling
+      var luas = Math.PI * radius * radius;
+      var keliling = 2 * Math.PI * radius;
+
+      document.getElementById("luas").value = luas.toFixed(2);
+      document.getElementById("keliling").value = keliling.toFixed(2);
+
+      // Gambar lingkaran di canvas
+      var canvas = document.getElementById("myCanvas");
+      var ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Skala supaya lingkaran muat di canvas
+      var maxRadius = Math.min(canvas.width, canvas.height) / 2 - 30;
+      var scale = maxRadius / radius;
+      var scaledRadius = radius * scale;
+
+      var centerX = canvas.width / 2;
+      var centerY = canvas.height / 2;
+
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, scaledRadius, 0, 2 * Math.PI);
+      ctx.fillStyle = "rgba(76,175,80,0.5)";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#000";
+      ctx.stroke();
+    }
+
+    function resetCanvas() {
+      var canvas = document.getElementById("myCanvas");
+      var ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      document.getElementById("radius").value = "";
+      document.getElementById("luas").value = "";
+      document.getElementById("keliling").value = "";
+    }
+  </script>
+</body>
+</html>

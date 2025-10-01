@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Menggambar Segitiga</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 30px;
+    }
+
+    .container {
+      position: relative;
+      display: inline-block;
+      margin: 30px auto;
+    }
+
+    canvas {
+      border: 2px solid #333;
+      background-color: #f9f9f9;
+    }
+
+    /* Input diletakkan sesuai sisi gambar */
+    .input-alas {
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .input-tinggi {
+      position: absolute;
+      top: 50%;
+      left: -150px;
+      transform: translateY(-50%);
+    }
+
+    .hasil {
+      margin-top: 20px;
+    }
+
+    input[type="text"] {
+      padding: 5px;
+      width: 100px;
+      text-align: center;
+    }
+
+    input[type="button"] {
+      margin-top: 20px;
+      padding: 6px 12px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    input[type="button"]:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <h2>Menghitung Luas & Keliling Segitiga</h2>
+
+  <div class="container">
+    <canvas id="myCanvas" width="400" height="300"></canvas>
+
+    <!-- Input di sisi gambar -->
+    <input type="text" id="alas" class="input-alas" placeholder="Alas">
+    <input type="text" id="tinggi" class="input-tinggi" placeholder="Tinggi">
+  </div>
+
+  <br>
+  <input type="button" value="Hitung & Gambar" onclick="hitungDanGambar()">
+  <input type="button" value="Reset" onclick="resetCanvas()">
+
+  <div class="hasil">
+    <p>
+      Luas: <input type="text" id="luas" disabled>
+      Keliling: <input type="text" id="keliling" disabled>
+    </p>
+  </div>
+
+  <script>
+    function hitungDanGambar() {
+      var alas = parseFloat(document.getElementById("alas").value);
+      var tinggi = parseFloat(document.getElementById("tinggi").value);
+
+      if (isNaN(alas) || isNaN(tinggi)) {
+        alert("Isi alas dan tinggi dengan angka!");
+        return;
+      }
+
+      // Hitung luas & keliling
+      var luas = 0.5 * alas * tinggi;
+      var sisiMiring = Math.sqrt(alas * alas + tinggi * tinggi);
+      var keliling = alas + tinggi + sisiMiring;
+
+      document.getElementById("luas").value = luas.toFixed(2);
+      document.getElementById("keliling").value = keliling.toFixed(2);
+
+      // Gambar di canvas
+      var canvas = document.getElementById("myCanvas");
+      var ctx = canvas.getContext("2d");
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Skala agar muat di canvas
+      var scale = Math.min((canvas.width - 80) / alas, (canvas.height - 80) / tinggi);
+
+      var scaledAlas = alas * scale;
+      var scaledTinggi = tinggi * scale;
+
+      // Titik kiri bawah (alas)
+      var startX = (canvas.width - scaledAlas) / 2;
+      var startY = (canvas.height + scaledTinggi) / 2;
+
+      // Buat segitiga
+      ctx.beginPath();
+      ctx.moveTo(startX, startY); // kiri bawah
+      ctx.lineTo(startX + scaledAlas, startY); // kanan bawah
+      ctx.lineTo(startX, startY - scaledTinggi); // atas
+      ctx.closePath();
+
+      ctx.fillStyle = "rgba(76,175,80,0.4)";
+      ctx.fill();
+
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#000";
+      ctx.stroke();
+
+      // Tambah label sisi
+      ctx.fillStyle = "black";
+      ctx.font = "14px Arial";
+      ctx.fillText("Alas: " + alas, startX + scaledAlas/2 - 20, startY + 20);
+      ctx.fillText("Tinggi: " + tinggi, startX - 70, startY - scaledTinggi/2);
+      ctx.fillText("Sisi miring: " + sisiMiring.toFixed(2), startX + scaledAlas/2, startY - scaledTinggi/2);
+    }
+
+    function resetCanvas() {
+      var canvas = document.getElementById("myCanvas");
+      var ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      document.getElementById("alas").value = "";
+      document.getElementById("tinggi").value = "";
+      document.getElementById("luas").value = "";
+      document.getElementById("keliling").value = "";
+    }
+  </script>
+</body>
+</html>

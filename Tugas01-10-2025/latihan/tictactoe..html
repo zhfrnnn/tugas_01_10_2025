@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Tic Tac Toe - Sederhana</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 40px;
+      color: #222;
+    }
+    h2 { margin-bottom: 6px; }
+    #status {
+      margin-bottom: 12px;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 90px);
+      grid-template-rows: repeat(3, 90px);
+      gap: 6px;
+    }
+    .cell {
+      width: 90px;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      background: #f0f0f0;
+      border: 1px solid #ccc;
+      cursor: pointer;
+      user-select: none;
+    }
+    .cell.disabled { cursor: default; color: #555; }
+    .win { background: #c8f7c5; }
+    #controls { margin-top: 14px; }
+    button { padding: 8px 12px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h2>Tic Tac Toe</h2>
+  <div id="status">Giliran: <strong id="turn">X</strong></div>
+
+  <div class="board" id="board">
+    <!-- 9 cell dibuat lewat JS atau bisa manual; dibuat manual untuk kesederhanaan -->
+    <div class="cell" data-index="0"></div>
+    <div class="cell" data-index="1"></div>
+    <div class="cell" data-index="2"></div>
+    <div class="cell" data-index="3"></div>
+    <div class="cell" data-index="4"></div>
+    <div class="cell" data-index="5"></div>
+    <div class="cell" data-index="6"></div>
+    <div class="cell" data-index="7"></div>
+    <div class="cell" data-index="8"></div>
+  </div>
+
+  <div id="controls">
+    <button id="resetBtn">Reset</button>
+  </div>
+
+  <script>
+    const boardEl = document.getElementById('board');
+    const cells = Array.from(document.querySelectorAll('.cell'));
+    const statusTurn = document.getElementById('turn');
+    const resetBtn = document.getElementById('resetBtn');
+    const statusText = document.getElementById('status');
+
+    // state: array 9 of null / 'X' / 'O'
+    let state = Array(9).fill(null);
+    let current = 'X';
+    let running = true;
+
+    const wins = [
+      [0,1,2], [3,4,5], [6,7,8], // rows
+      [0,3,6], [1,4,7], [2,5,8], // cols
+      [0,4,8], [2,4,6]           // diags
+    ];
+
+    function updateStatus() {
+      if (!running) return;
+      statusTurn.textContent = current;
+    }
+
+    function checkWinner() {
+      for (const combo of wins) {
+        const [a,b,c] = combo;
+        if (state[a] && state[a] === state[b] && state[a] === state[c]) {
+          return { winner: state[a], combo };
+        }
+      }
+      if (state.every(cell => cell !== null)) return { winner: null }; // draw
+      return null; // no decision yet
+    }
+
+    function handleClick(e) {
+      if (!running) return;
+      const idx = Number(e.currentTarget.dataset.index);
+      if (state[idx] !== null) return; // sudah terisi
+      // isi
+      state[idx] = current;
+      e.currentTarget.textContent = current;
+      e.currentTarget.classList.add('disabled');
+
+      const result = checkWinner();
+      if (result) {
+        running = false;
+        if (result.winner === null) {
+          statusText.textContent = "Hasil: Seri!";
+        } else {
+          statusText.textContent = "Pemenang: " + result.winner;
+          // highlight winning cells (jika combo ada)
+          if (result.combo) {
+            result.combo.forEach(i => cells[i].classList.add('win'));
+          }
+        }
+      } else {
+        // ganti giliran
+        current = current === 'X' ? 'O' : 'X';
+        updateStatus();
+      }
+    }
+
+    function resetGame() {
+      state = Array(9).fill(null);
+      current = 'X';
+      running = true;
+      cells.forEach(c => {
+        c.textContent = '';
+        c.classList.remove('disabled', 'win');
+      });
+      statusText.textContent = 'Giliran: ';
+      updateStatus();
+      statusText.textContent = 'Giliran: ';
+      statusTurn.textContent = current;
+      statusText.textContent = 'Giliran: ' + current;
+    }
+
+    // attach listeners
+    cells.forEach(cell => cell.addEventListener('click', handleClick));
+    resetBtn.addEventListener('click', resetGame);
+
+    // inisialisasi
+    updateStatus();
+  </script>
+</body>
+</html>

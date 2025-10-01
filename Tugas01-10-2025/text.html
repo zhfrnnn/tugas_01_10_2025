@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Canvas Text</title>
+  <style>
+    body {
+      background: #e9ecef;
+      font-family: Arial, sans-serif;
+    }
+    canvas {
+      border: 1px solid #000;
+      display: block;
+      margin: 40px auto;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="myCanvas" width="640" height="300"></canvas>
+
+  <script>
+    var canvas = document.getElementById("myCanvas");
+    var ctx = canvas.getContext("2d");
+
+    // Teks atas
+    ctx.fillStyle = "#333";
+    ctx.font = "28px Arial";
+    ctx.fillText("Terima kasih sudah berkunjung ke:", 30, 60);
+
+    // Teks utama
+    ctx.strokeStyle = "#007bff";
+    ctx.lineWidth = 3;
+    ctx.font = "60px Arial Black";
+    ctx.strokeText("XI PPLG 1 Happy", 30, 150);
+
+  </script>
+</body>
+</html>
